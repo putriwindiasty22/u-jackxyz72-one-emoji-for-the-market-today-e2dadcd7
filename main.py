@@ -42,6 +42,8 @@ def check_gate(text: str) -> None:
     """Fail unless text passes the competition gate."""
     if not text.strip():
         fail("entry must not be only whitespace")
+    if any(ch.isspace() for ch in text):
+        fail("entry must not contain whitespace")
     if not 1 <= len(text) <= 280:
         fail("entry must be 1-280 characters")
     if not is_single_emoji(text):
